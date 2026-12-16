@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Test coverage reports
+coverage/
+
+# Keep these even if a global git excludes file ignores them
+!lib/
+!public/
+!db/*.sql

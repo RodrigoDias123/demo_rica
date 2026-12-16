@@ -1,0 +1,23 @@
+# Dependencies of seed for local development: a stand-in for the vote service.
+# The stub accepts votes like vote does and counts them in memory (GET /counts),
+# so seed runs without the voting app. seed itself runs on your machine
+# (scripts/dev.sh).
+#
+#   docker compose up -d --wait
+#   docker compose down
+name: seed-deps
+
+services:
+  vote-stub:
+    image: python:3.14-alpine
+    command: ["python", "/stub/server.py"]
+    volumes:
+      - ./stub:/stub:ro
+    ports:
+      - "${STUB_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s

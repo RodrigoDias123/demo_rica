@@ -1,0 +1,32 @@
+# Dependencies of result for local development: PostgreSQL only.
+# The result service itself runs on your machine (scripts/dev.sh). Writing its
+# Dockerfile and a Compose file for the whole app is the work of sessions 01-03.
+#
+#   docker compose up -d --wait
+#   docker compose down -v
+name: result-deps
+
+services:
+  db:
+    image: postgres:18.6-alpine
+    environment:
+      POSTGRES_USER: ${PGUSER:-postgres}
+      POSTGRES_PASSWORD: ${PGPASSWORD:-postgres}
+      POSTGRES_DB: ${PGDATABASE:-postgres}
+    ports:
+      - "${PGPORT:-5432}:5432"
+    volumes:
+      # PostgreSQL 18 images keep their data under /var/lib/postgresql.
+      - db-data:/var/lib/postgresql
+      # Runs once, when the volume is empty: creates the votes table and adds sample votes.
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      # -h 127.0.0.1 checks TCP, which only opens after init.sql has run.
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  db-data:

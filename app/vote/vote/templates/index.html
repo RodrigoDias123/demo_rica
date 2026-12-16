@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ option_a }} vs {{ option_b }}!</title>
+    <link rel="stylesheet" href="/static/stylesheets/style.css">
+  </head>
+  <body>
+    <div id="content-container">
+      <div id="content-container-center">
+        <h3>{{ option_a }} vs {{ option_b }}!</h3>
+        {% if error %}
+        <p id="error" role="alert">{{ error }}</p>
+        {% endif %}
+        <form id="choice" method="post" action="/">
+          {% for key, label in (("a", option_a), ("b", option_b)) %}
+          <button id="{{ key }}" type="submit" name="vote" value="{{ key }}"
+                  class="{{ key }}{% if vote and vote != key %} other{% endif %}"
+                  {% if vote == key %}disabled aria-pressed="true"{% endif %}>
+            {{ label }}{% if vote == key %}<span class="check" aria-hidden="true">&#10003;</span>{% endif %}
+          </button>
+          {% endfor %}
+        </form>
+        <div id="tip">(Tip: you can change your vote)</div>
+        <div id="hostname">Version {{ app_version }}, processed by container ID {{ hostname }}</div>
+      </div>
+    </div>
+  </body>
+</html>

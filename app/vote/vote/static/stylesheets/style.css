@@ -1,0 +1,115 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f7f8f9;
+  height: 100vh;
+  font-family: "Open Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+button {
+  border-radius: 0;
+  width: 100%;
+  height: 50%;
+  appearance: none;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+button .check {
+  float: right;
+  padding-right: 30px;
+}
+
+button.a {
+  background-color: #1aaaf8;
+}
+
+button.b {
+  background-color: #00cbca;
+}
+
+button.other {
+  opacity: 0.5;
+}
+
+#tip {
+  text-align: left;
+  color: #c0c9ce;
+  font-size: 14px;
+}
+
+#error {
+  color: #b42318;
+  font-size: 16px;
+}
+
+#hostname {
+  position: absolute;
+  bottom: 100px;
+  right: 0;
+  left: 0;
+  color: #8f9ea8;
+  font-size: 24px;
+}
+
+#content-container {
+  z-index: 2;
+  position: relative;
+  margin: 0 auto;
+  display: table;
+  padding: 10px;
+  max-width: 940px;
+  height: 100%;
+}
+
+#content-container-center {
+  display: table-cell;
+  text-align: center;
+  vertical-align: middle;
+}
+
+#content-container-center h3 {
+  color: #254356;
+}
+
+#choice {
+  transition: all 300ms linear;
+  line-height: 1.3em;
+  display: inline;
+  vertical-align: middle;
+  font-size: 3em;
+}
+
+#choice button {
+  display: block;
+  height: 80px;
+  width: 330px;
+  max-width: 100%;
+  border: none;
+  color: white;
+  text-transform: uppercase;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 10px;
+  margin-bottom: 10px;
+  text-align: left;
+  padding-left: 50px;
+}
+
+#choice button.a:hover,
+#choice button.a:focus {
+  background-color: #1488c6;
+}
+
+#choice button.b:hover,
+#choice button.b:focus {
+  background-color: #00a2a1;
+}

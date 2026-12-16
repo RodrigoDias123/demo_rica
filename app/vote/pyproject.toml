@@ -1,0 +1,53 @@
+# Direct dependencies and tool settings. requirements.txt and
+# requirements-dev.txt pin every package; regenerate them with scripts/lock.sh.
+# The [tool.*] sections are the same in app/vote and app/seed.
+
+[project]
+name = "vote"
+version = "1.0.0"
+description = "Web page and JSON API where people vote between two options. Votes are queued in Redis."
+requires-python = ">=3.12"
+license = "Apache-2.0"
+dependencies = [
+    "fastapi>=0.162",
+    "uvicorn>=0.54",
+    "jinja2>=3.1.6",
+    "python-multipart>=0.0.33",
+    "pydantic-settings>=2.16",
+    "redis>=8.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.2",
+    "pytest-cov>=7.1",
+    "ruff>=0.17",
+    "httpx2>=2.16",
+    "fakeredis>=2.40",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra --strict-markers"
+
+[tool.coverage.run]
+source = ["vote"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = true
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["vote", "seed", "tests"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S105", "S106"]
