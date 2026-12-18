@@ -2,7 +2,7 @@
   "name": "demo-rica-infra",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
   "features": {
-    // Docker próprio dentro do container: o minikube (driver "docker") cria os nós aqui.
+    // Its own Docker inside the container: minikube (driver "docker") creates its nodes here.
     "ghcr.io/devcontainers/features/docker-in-docker:2": {},
     "ghcr.io/devcontainers/features/terraform:1": {},
     "ghcr.io/devcontainers/features/kubectl-helm-minikube:1": {}
@@ -11,20 +11,20 @@
     "cpus": 2,
     "memory": "4gb"
   },
-  // O minikube com driver docker recusa correr como root.
+  // minikube with the docker driver refuses to run as root.
   "remoteUser": "vscode",
   "mounts": [
-    // Certificados, perfis e kubeconfig sobrevivem a um rebuild, tal como os dados do Docker.
+    // Certificates, profiles and kubeconfig survive a rebuild, like the Docker data.
     "source=minikube-${devcontainerId},target=/home/vscode/.minikube,type=volume"
   ],
   "containerEnv": {
     "KUBECONFIG": "/home/vscode/.minikube/kubeconfig",
-    // Separado do .terraform do macOS, que tem binários de outra plataforma.
+    // Kept apart from the macOS .terraform, which holds binaries for another platform.
     "TF_DATA_DIR": "/home/vscode/.terraform-data"
   },
   "postCreateCommand": {
     "terraform": "sudo chown vscode:vscode /home/vscode/.minikube && cd infra && terraform init -input=false",
-    // Não há feature oficial do k9s: instala o .deb do projeto (amd64 ou arm64). O helm já vem na feature do kubectl.
+    // There is no official k9s feature: install the project's .deb (amd64 or arm64). helm already comes with the kubectl feature.
     "k9s": "curl -fsSL -o /tmp/k9s.deb https://github.com/derailed/k9s/releases/download/v0.60.0/k9s_linux_$(dpkg --print-architecture).deb && sudo dpkg -i /tmp/k9s.deb && rm /tmp/k9s.deb"
   },
   "customizations": {
