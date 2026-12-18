@@ -7,6 +7,13 @@
 name: vote-deps
 
 services:
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
   redis:
     image: redis:8.8.4-alpine
     # Starts with --requirepass only when REDIS_PASSWORD is set.

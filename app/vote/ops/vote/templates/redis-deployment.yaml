@@ -1,0 +1,30 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    {{- include "vote.labels" . | nindent 4 }}
+  name: redis-{{ .Release.Name }}
+spec:
+  replicas: {{ .Values.redis.replicaCount }}
+  selector:
+    matchLabels:
+      app: redis-{{ .Release.Name }}
+  template:
+    metadata:
+      labels:
+        app: redis-{{ .Release.Name }}
+    spec:
+      containers:
+      - image: {{ .Values.redis.image.repository }}:{{ .Values.redis.image.tag }}
+        args:
+        {{- range $arg := .Values.redis.args }}
+        - {{ $arg }}
+        {{- end }}
+        imagePullPolicy: {{ .Values.redis.image.pullPolicy }}
+        name: redis
+        ports:
+        - containerPort: {{ .Values.redis.containerPort }}
+          protocol: TCP
+        {{- if .Values.redis.resources }}
+        resources: {{ .Values.redis.resources }}
+        {{- end }}
