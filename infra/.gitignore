@@ -1,31 +1,31 @@
-# Terraform state and credentials
+# Local .terraform directories
+**/.terraform/*
+
+# .tfstate files
 *.tfstate
 *.tfstate.*
-*.tfvars
-*.tfvars.json
-*.auto.tfvars
-*.auto.tfvars.json
+
+# Crash log files
 crash.log
 crash.*.log
+
+# Variable files that may contain sensitive data
+*.tfvars
+*.tfvars.json
+
+# Override files
 override.tf
 override.tf.json
 *_override.tf
 *_override.tf.json
 
-# Saved plans (can contain credentials)
-tfplan
+# Plan output files
 *.tfplan
+tfplan
 
-# Terraform working directory
-.terraform/
-.terraform.lock.hcl
-
-# Terraform CLI configuration
+# CLI configuration files
 .terraformrc
 terraform.rc
 
-# Logs and local editor files
-*.log
-.DS_Store
-Thumbs.db
-*.swp
+# Keep the dependency lock file committed
+!.terraform.lock.hcl

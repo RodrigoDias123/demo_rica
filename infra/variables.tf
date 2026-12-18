@@ -1,15 +1,12 @@
 variable "name" {
-    type  = string
-    description = "The name of the resource."
-   
+  type = string
+  description = "The name of the cluster"
 }
-
 variable "nodes" {
-    type = number
-    description = "The number of nodes"   
+  type = number
+  description = "Number of nodes"
 }
-
 variable "addons" {
-    type = list(string)
-    description = "The list of minikube addons"
+  type = set(string)
+  description = "The list of minikube addons"
 }
